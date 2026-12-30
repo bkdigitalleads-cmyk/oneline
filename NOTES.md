@@ -2,6 +2,11 @@
 
 Newest first. One entry per commit: date, version/build, what changed and why.
 
+- 2026-12-28: Version 1.2.5 build 11 (from 1.2.4 build 10; branch claude/1.2.5-keyword-release, pull request, NOT merged). Keyword release, no feature or design changes: only app.json (version 1.2.5, ios.buildNumber 11) and this file. The store listings for it (ten listings where there were three) are entered in App Store Connect, not here.
+  - This build is to be made on Brian's Mac, not in Expo's cloud: `eas build --platform ios --local` with Xcode 26.6, from a fresh clone of this branch, then `eas submit`. When the pull request is merged after that, the merge commit message must carry `[eas skip]`, or the EAS workflow builds number 11 a second time and the upload fails.
+  - Noticed, not changed (simulator sweep, Dec 27): a line typed on Today and not saved is lost when another tab is tapped (the page is thrown away on each tab change, App.tsx); AUDIT.md number 2 is the same loss with the Face ID lock. A free user can still type in Search after closing the upgrade page, and nothing happens. The reminder switch goes back to off without saying why when notifications are refused.
+  - Checked: npx tsc --noEmit passes with no errors. The repo has no unit tests.
+
 - 2026-11-03: Website only, no app build (app.json still 1.2.4 build 10). Support address on the website changed from the personal Gmail to bkdigitalleads@gmail.com in docs/index.html, docs/privacy.html. App source, app.json and store/ untouched; the in-app support address changes in the next release.
   - Checked: .eas/workflows/deploy.yml only runs on pushes to main that touch app.json, eas.json, package*.json, App.tsx, index.ts, src/ or assets/, so this commit (website files and NOTES.md only) starts no EAS build or submit. git grep shows no brianwkershner left in the changed files.
 - 2026-10-17: Version 1.2.4, build 10. Fixed AUDIT findings 1 and 3.
