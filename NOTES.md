@@ -2,6 +2,10 @@
 
 Newest first. One entry per commit: date, version/build, what changed and why.
 
+- 2027-01-01: Website only, no app build (app.json still 1.2.5 build 11; branch claude/site-dashes, pull request, merged on Brian's word the same evening). Every em dash on the site pages is gone (docs/index.html docs/privacy.html): each one became a comma, a colon, a full stop or a pair of brackets, and the page titles use a bar before the app name. No sentence changed its meaning; the privacy page says exactly what it said.
+  - Why: the Jan 1 health check found the site text still carried em dashes (the rule for text other people read is none).
+  - Noticed, not changed: Nothing new.
+  - Checked: no em dash or &mdash; left in the changed pages (script count), the page's structured data still parses, tag counts unchanged, npx tsc --noEmit passes. .eas/workflows/deploy.yml does not list these files, so the merge starts no EAS build.
 - 2026-12-28: Version 1.2.5 build 11 (from 1.2.4 build 10; branch claude/1.2.5-keyword-release, pull request, NOT merged). Keyword release, no feature or design changes: only app.json (version 1.2.5, ios.buildNumber 11) and this file. The store listings for it (ten listings where there were three) are entered in App Store Connect, not here.
   - This build is to be made on Brian's Mac, not in Expo's cloud: `eas build --platform ios --local` with Xcode 26.6, from a fresh clone of this branch, then `eas submit`. When the pull request is merged after that, the merge commit message must carry `[eas skip]`, or the EAS workflow builds number 11 a second time and the upload fails.
   - Noticed, not changed (simulator sweep, Dec 27): a line typed on Today and not saved is lost when another tab is tapped (the page is thrown away on each tab change, App.tsx); AUDIT.md number 2 is the same loss with the Face ID lock. A free user can still type in Search after closing the upgrade page, and nothing happens. The reminder switch goes back to off without saying why when notifications are refused.
