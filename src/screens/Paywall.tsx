@@ -156,7 +156,8 @@ export default function PaywallModal({ privacyUrl }: { privacyUrl: string }) {
             Thirty seconds a night.{'\n'}A keepsake for life.
           </Text>
           <Text style={[styles.subtitle, { color: theme.textSecondary }]}>
-            Start with {weeklyTrial ?? '3 days free'}. Keep every line forever and relive what you wrote on this day, years ago.
+            {weeklyTrial ? `Start with ${weeklyTrial}. ` : ''}
+            Keep every line forever and relive what you wrote on this day, years ago.
           </Text>
 
           <View style={styles.features}>
